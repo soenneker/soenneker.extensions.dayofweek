@@ -21,20 +21,8 @@ public static class DayOfWeekExtension
     [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static char ToChar(this DayOfWeekType? day)
     {
-        if (day is null)
-            return '\0';
-
-        return day.Value switch
-        {
-            DayOfWeekType.MondayValue => 'M',
-            DayOfWeekType.TuesdayValue => 'T',
-            DayOfWeekType.WednesdayValue => 'W',
-            DayOfWeekType.ThursdayValue => 'T',
-            DayOfWeekType.FridayValue => 'F',
-            DayOfWeekType.SaturdayValue => 'S',
-            DayOfWeekType.SundayValue => 'S',
-            _ => '\0'
-        };
+        // The generated day values are the full English weekday names.
+        return day?.Value is { Length: > 0 } name ? name[0] : '\0';
     }
 
     /// <summary>
@@ -48,7 +36,6 @@ public static class DayOfWeekExtension
     [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static string ToLetter(this DayOfWeekType? day)
     {
-        // Avoid allocating via c.ToString() by returning cached single-char strings.
         return day?.Value switch
         {
             DayOfWeekType.MondayValue => "M",
